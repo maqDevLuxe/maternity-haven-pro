@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 33% 98%;
+    --foreground: 20 10% 15%;
+
+    --card: 30 30% 97%;
+    --card-foreground: 20 10% 15%;
+
+    --popover: 30 33% 98%;
+    --popover-foreground: 20 10% 15%;
+
+    --primary: 350 40% 65%;
+    --primary-foreground: 30 33% 98%;
+
+    --secondary: 30 30% 93%;
+    --secondary-foreground: 20 10% 25%;
+
+    --muted: 30 20% 94%;
+    --muted-foreground: 20 8% 50%;
+
+    --accent: 30 50% 80%;
+    --accent-foreground: 20 10% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 90%;
+    --input: 30 20% 90%;
+    --ring: 350 40% 65%;
+
+    --radius: 0.5rem;
+
+    --rose-gold: 15 60% 72%;
+    --blush: 350 35% 90%;
+    --cream: 38 40% 95%;
+    --warm-brown: 20 15% 30%;
+    --champagne: 40 50% 88%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mt-4 font-light leading-relaxed;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  .hover-scale-img {
+    @apply transition-transform duration-700 ease-out hover:scale-105;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--rose-gold)), hsl(var(--champagne)));
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
